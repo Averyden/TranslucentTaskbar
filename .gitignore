@@ -1,0 +1,32 @@
+# Build results
+bin/
+obj/
+out/
+publish/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / VS Code
+.idea/
+.vscode/
+
+# NuGet
+packages/
+*.nupkg
+**/packages/*
+
+# Test results
+[Tt]est[Rr]esult*/
+TestResults/
+
+# OS junk
+Thumbs.db
+Desktop.ini
+
+# Local tooling state
+.ottotime
