@@ -3,9 +3,9 @@ using System.Text;
 
 namespace TranslucentTaskbar;
 
-internal sealed record Mode(AccentState State, uint Color);
+public sealed record Mode(AccentState State, uint Color);
 
-internal sealed class TaskbarApplier
+public sealed class TaskbarApplier
 {
     private volatile Mode? _current;
     private readonly System.Threading.Timer _timer;

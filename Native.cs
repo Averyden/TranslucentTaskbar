@@ -5,7 +5,7 @@ using System.Text;
 
 namespace TranslucentTaskbar;
 
-internal enum AccentState
+public enum AccentState
 {
     ACCENT_DISABLED = 0,
     ACCENT_ENABLE_GRADIENT = 1,             // solid color, opague
