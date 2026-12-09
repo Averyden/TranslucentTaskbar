@@ -1,5 +1,4 @@
-﻿using System.Net.NetworkInformation;
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 using System.Text;
 
 //! i dont like downloading third party apps for this bs when i can just make my own. :(
