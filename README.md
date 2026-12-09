@@ -16,6 +16,7 @@ A tiny WPF tray app that makes the Windows 10 taskbar translucent (blur / acryli
 ## Why
 
 Windows 10 has no built-in way to get a properly translucent taskbar, and the existing tools are closed-source binaries you're expected to just trust. This one is ~400 lines you can read in one sitting: no updaters, no network calls, no DLL injection, just P/Invoke calls painting an accent policy onto the taskbar window.
+i mostly built this because I couldn't be bothered installing a random third-party app for something this simple, so I wrote my own instead.
 
 ## Features
 
