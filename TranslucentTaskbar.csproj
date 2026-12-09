@@ -8,6 +8,10 @@
     <Nullable>enable</Nullable>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <AssemblyName>TranslucentTaskbar</AssemblyName>
+    <Company>Averyden</Company>
+    <Authors>Averyden</Authors>
+    <Product>TranslucentTaskbar</Product>
+    <Copyright>Copyright © Averyden 2026</Copyright>
   </PropertyGroup>
 
   <ItemGroup>
