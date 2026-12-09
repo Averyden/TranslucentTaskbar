@@ -36,8 +36,15 @@
         <TextBlock Grid.Row="2" Text="tint &amp; opacity" FontSize="13"
                    Foreground="{StaticResource SubTextBrush}" Margin="0,0,0,8" />
         <StackPanel Grid.Row="3">
-            <Slider x:Name="OpacitySlider" Minimum="0" Maximum="255" Value="102"
-                    Foreground="{StaticResource AccentBrush}" Margin="0,0,0,10" />
+            <DockPanel Margin="0,0,0,10">
+                <TextBox x:Name="OpacityBox" Width="52" DockPanel.Dock="Right"
+                         VerticalContentAlignment="Center" TextAlignment="Center" Text="102"
+                         Foreground="{StaticResource TextBrush}"
+                         Background="{StaticResource CardBrush}"
+                         BorderBrush="#3B4261" />
+                <Slider x:Name="OpacitySlider" Minimum="0" Maximum="255" Value="102"
+                        Foreground="{StaticResource AccentBrush}" Margin="0,0,8,0" />
+            </DockPanel>
             <UniformGrid Columns="4" x:Name="TintPanel">
                 <RadioButton GroupName="tint" Tag="Dark" Content="Dark" IsChecked="True" />
                 <RadioButton GroupName="tint" Tag="Blue" Content="Blue" />
