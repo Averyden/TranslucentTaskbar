@@ -7,15 +7,12 @@
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize">
     <Window.Resources>
-        <Style TargetType="Button">
-            <Setter Property="Background" Value="{StaticResource CardBrush}" />
-            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
-            <Setter Property="BorderBrush" Value="#3B4261" />
-            <Setter Property="Height" Value="34" />
-        </Style>
         <Style TargetType="RadioButton">
             <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
             <Setter Property="Margin" Value="0,0,8,0" />
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
         </Style>
     </Window.Resources>
     <Grid Margin="18">
@@ -24,15 +21,16 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <TextBlock Grid.Row="0" Text="taskbar mode" FontSize="13"
                    Foreground="{StaticResource SubTextBrush}" Margin="0,0,0,8" />
-        <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,18">
-            <Button Content="Blur" Click="ModeClick" Tag="Blur" Margin="0,0,8,0" />
-            <Button Content="Acrylic" Click="ModeClick" Tag="Acrylic" Margin="0,0,8,0" />
-            <Button Content="Clear" Click="ModeClick" Tag="Clear" Margin="0,0,8,0" />
-            <Button Content="Off" Click="ModeClick" Tag="Off" />
+        <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,18" x:Name="ModePanel">
+            <RadioButton GroupName="mode" Tag="Blur" Content="Blur" IsChecked="True" />
+            <RadioButton GroupName="mode" Tag="Acrylic" Content="Acrylic" />
+            <RadioButton GroupName="mode" Tag="Clear" Content="Clear" />
+            <RadioButton GroupName="mode" Tag="Off" Content="Off" />
         </UniformGrid>
 
         <TextBlock Grid.Row="2" Text="tint &amp; opacity" FontSize="13"
@@ -47,5 +45,8 @@
                 <RadioButton GroupName="tint" Tag="None" Content="None" />
             </UniformGrid>
         </StackPanel>
+
+        <CheckBox Grid.Row="4" Content="start with windows" x:Name="AutostartBox"
+                  Margin="0,16,0,0" />
     </Grid>
 </Window>

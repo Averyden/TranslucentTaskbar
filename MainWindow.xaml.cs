@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -5,50 +6,67 @@ namespace TranslucentTaskbar;
 
 public partial class MainWindow : Window
 {
-    private static readonly Dictionary<string, uint> Tints = new()
-    {
-        ["Dark"] = 0x202020u,
-        ["Blue"] = 0x2B3A52u,
-        ["Magenta"] = 0x2D2038u,
-        ["None"] = 0x000000u,
-    };
-
     private readonly TaskbarApplier _applier;
-    private AccentState _mode = AccentState.ACCENT_ENABLE_BLURBEHIND;
+    private readonly Settings _settings;
 
-    public MainWindow(TaskbarApplier applier)
+    public MainWindow(TaskbarApplier applier, Settings settings)
     {
         InitializeComponent();
         _applier = applier;
-        OpacitySlider.ValueChanged += (_, _) => Refresh();
+        _settings = settings;
+
+        foreach (RadioButton rb in ModePanel.Children.OfType<RadioButton>())
+            rb.Checked += (_, _) => Refresh();
         foreach (RadioButton rb in TintPanel.Children.OfType<RadioButton>())
             rb.Checked += (_, _) => Refresh();
-        Refresh();
+        OpacitySlider.ValueChanged += (_, _) => Refresh();
+        AutostartBox.Checked += (_, _) => SetAutostart(true);
+        AutostartBox.Unchecked += (_, _) => SetAutostart(false);
+
+        Restore(settings);
     }
 
-    private void ModeClick(object sender, RoutedEventArgs e)
+    private void Restore(Settings s)
     {
-        _mode = ((Button)sender).Tag.ToString() switch
-        {
-            "Blur" => AccentState.ACCENT_ENABLE_BLURBEHIND,
-            "Acrylic" => AccentState.ACCENT_ENABLE_ACRYLICBLURBEHIND,
-            "Clear" => AccentState.ACCENT_ENABLE_TRANSPARENTGRADIENT,
-            _ => AccentState.ACCENT_DISABLED,
-        };
+        OpacitySlider.Value = s.Alpha;
+        foreach (RadioButton rb in TintPanel.Children.OfType<RadioButton>())
+            rb.IsChecked = rb.Tag.ToString() == s.Tint;
+        foreach (RadioButton rb in ModePanel.Children.OfType<RadioButton>())
+            rb.IsChecked = rb.Tag.ToString() == s.Mode;
+        AutostartBox.IsChecked = Autostart.IsEnabled();
         Refresh();
     }
 
     private void Refresh()
     {
-        if (_mode == AccentState.ACCENT_DISABLED)
-        {
-            _applier.Current = null;
-            return;
-        }
+        string mode = ActiveTag(ModePanel);
+        _settings.Mode = mode;
+        _settings.Tint = ActiveTag(TintPanel);
+        _settings.Alpha = (byte)OpacitySlider.Value;
+        _settings.Save();
 
-        string tint = TintPanel.Children.OfType<RadioButton>().First(rb => rb.IsChecked == true).Tag.ToString()!;
-        byte alpha = (byte)OpacitySlider.Value;
-        uint color = tint == "None" ? 0u : ((uint)alpha << 24) | Tints[tint];
-        _applier.Current = new Mode(_mode, color);
+        _applier.Current = mode switch
+        {
+            "Blur" => new Mode(AccentState.ACCENT_ENABLE_BLURBEHIND, _settings.Color()),
+            "Acrylic" => new Mode(AccentState.ACCENT_ENABLE_ACRYLICBLURBEHIND, _settings.Color()),
+            "Clear" => new Mode(AccentState.ACCENT_ENABLE_TRANSPARENTGRADIENT, _settings.Color()),
+            _ => null,
+        };
+    }
+
+    private void SetAutostart(bool enabled)
+    {
+        Autostart.Set(enabled);
+        _settings.Autostart = enabled;
+        _settings.Save();
+    }
+
+    private static string ActiveTag(Panel panel) =>
+        panel.Children.OfType<RadioButton>().First(rb => rb.IsChecked == true).Tag.ToString()!;
+
+    protected override void OnClosing(CancelEventArgs e)
+    {
+        e.Cancel = true;
+        Hide();
     }
 }

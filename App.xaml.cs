@@ -1,5 +1,4 @@
 using System.Windows;
-using System.Windows.Controls;
 using Hardcodet.Wpf.TaskbarNotification;
 
 namespace TranslucentTaskbar;
@@ -12,8 +11,9 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
-        _applier = new TaskbarApplier();
-        _dashboard = new MainWindow(_applier);
+        var settings = Settings.Load();
+        _applier = new TaskbarApplier { Current = settings.ToMode() };
+        _dashboard = new MainWindow(_applier, settings);
 
         var icon = (TaskbarIcon)FindResource("TrayIcon");
         icon.TrayMouseDoubleClick += (_, _) => ShowDashboard();
