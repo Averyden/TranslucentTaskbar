@@ -34,7 +34,7 @@ public partial class MainWindow : Window
 
     private void Restore(Settings s)
     {
-        OpacitySlider.Value = s.Alpha;
+        OpacitySlider.Value = Math.Round(s.Alpha * 100.0 / 255.0);
         foreach (RadioButton rb in TintPanel.Children.OfType<RadioButton>())
             rb.IsChecked = rb.Tag.ToString() == s.Tint;
         foreach (RadioButton rb in ModePanel.Children.OfType<RadioButton>())
@@ -53,7 +53,7 @@ public partial class MainWindow : Window
     {
         if (int.TryParse(OpacityBox.Text.Trim(), out int value))
         {
-            OpacitySlider.Value = Math.Clamp(value, 0, 255);
+            OpacitySlider.Value = Math.Clamp(value, 0, 100);
         }
         OpacityBox.Text = ((int)OpacitySlider.Value).ToString();
     }
@@ -63,7 +63,7 @@ public partial class MainWindow : Window
         string mode = ActiveTag(ModePanel);
         _settings.Mode = mode;
         _settings.Tint = ActiveTag(TintPanel);
-        _settings.Alpha = (byte)OpacitySlider.Value;
+        _settings.Alpha = (byte)Math.Round(OpacitySlider.Value * 255.0 / 100.0);
         _settings.Save();
 
         _applier.Current = mode switch
